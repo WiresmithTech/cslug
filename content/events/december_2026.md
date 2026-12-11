@@ -6,7 +6,7 @@ date = 2026-12-15
 [extra]
 time = "11:00 am"
 location = "ni"
-lunch = TBC
+# lunch = "TBC"  # set to a supporter id once confirmed
 on_site_signup = "https://www.eventbrite.co.uk/e/cslug-december-2026-tickets-2006253487187?aff=oddtdtcreator"
 discussion = "https://forums.ni.com/t5/CSLUG-Central-South-LabVIEW-User/CSLUG-December-2026/m-p/4490856#M1349"
 agenda = [

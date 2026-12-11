@@ -1,0 +1,48 @@
+{% component stateful_link(address="tbc") %}
+{% set lower_address = address | lower %}
+{% if lower_address == "tbc" %}
+To Be Confirmed
+{% elif lower_address == "na" %}
+Not Available
+{% else %}
+<a href="{{address}}">{{address}}</a>
+{% endif %}
+{% endcomponent stateful_link %}
+
+{% component supporter(name, section="") %}
+{% set supporter_path = "supporters/" ~ name ~ ".md" %}
+{% set supporter = get_page(path=supporter_path) %}
+{% if supporter %}
+{% if section %}
+{% set url = get_url(path="@/" ~ supporter_path, trailing_slash=false) ~ "#" ~ section %}
+{% else %}
+{% set url = supporter.permalink %}
+{% endif %}
+<a href="{{url}}">
+    {% if supporter.extra?.logo %}
+    <img class="event-supporter-logo" src="{{ supporter.extra.logo }}" alt="{{ supporter.title }} logo"/>
+    {% else %}
+    {{supporter.title}}
+    {% endif %}
+</a>
+{% endif %}
+{% endcomponent supporter %}
+
+{% component location(name) %}
+{% set supporter = get_page(path="supporters/" ~ name ~ ".md") %}
+{% if supporter %}
+<a href="{{supporter.permalink}}">
+    {{supporter.title}}
+</a>
+{% endif %}
+{% endcomponent location %}
+
+{% component time_bound(item) %}
+{% if item.start_time is defined and item.end_time is defined %}
+{{item.start_time}} - {{item.end_time}}
+{% elif item.start_time is defined %}
+{{item.start_time}}
+{% elif item.end_time is defined %}
+TBC - {{item.end_time}}
+{% endif %}
+{% endcomponent time_bound %}
